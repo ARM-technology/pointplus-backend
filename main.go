@@ -2,10 +2,9 @@ package main
 
 import (
     "database/sql"
-    "fmt"
     "log"
     "net/http"
-
+"os"
     _ "github.com/lib/pq"
 )
 
@@ -30,8 +29,12 @@ func main() {
     http.HandleFunc("/add-or-create-points", withCORS(AddOrCreatePointsHandler))
     http.HandleFunc("/update-points", withCORS(UpdatePointsHandler))
 
-    fmt.Println("🚀 API تعمل على http://localhost:8080")
-    log.Fatal(http.ListenAndServe(":8080", nil))
+    port := os.Getenv("PORT")
+    if port == "" {
+        port = "8080"
+    }
+    log.Fatal(http.ListenAndServe(":"+port, nil))
+    
 }
 
 func withCORS(h http.HandlerFunc) http.HandlerFunc {
